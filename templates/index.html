@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzle Master Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🧩</span>
+                <h2>Puzzle Master</h2>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-game="sudoku">
+                    <span class="icon">🔢</span> Sudoku
+                </button>
+                <button class="nav-btn" data-game="kenken">
+                    <span class="icon">📐</span> KenKen
+                </button>
+                <button class="nav-btn" data-game="mathmaze">
+                    <span class="icon">🌀</span> Math Maze
+                </button>
+                <button class="nav-btn" data-game="crossmath">
+                    <span class="icon">➕</span> Cross Math
+                </button>
+                <button class="nav-btn" data-game="pinball">
+                    <span class="icon">🔮</span> Pinball Recall
+                </button>
+            </nav>
+            <div class="stats-card">
+                <h3>Total Score</h3>
+                <div class="total-score" id="global-score">0</div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header bar with difficulty & controls -->
+            <header class="top-bar">
+                <div class="game-title">
+                    <h1 id="current-game-name">Sudoku</h1>
+                    <p id="game-description" class="game-desc">Fill the 9x9 grid so every row, column, and 3x3 box contains digits 1-9 without repeating.</p>
+                </div>
+                <div class="controls-bar">
+                    <select id="difficulty-select" class="select-btn">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                    <button id="new-game-btn" class="action-btn primary-btn">✨ New Game</button>
+                    <button id="check-btn" class="action-btn success-btn">✔ Check</button>
+                    <button id="hint-btn" class="action-btn warning-btn">💡 Hint</button>
+                </div>
+            </header>
+
+            <!-- Game Arena -->
+            <section class="game-arena">
+                <!-- Sudoku View -->
+                <div id="sudoku-view" class="game-view active">
+                    <div class="sudoku-board-container">
+                        <div id="sudoku-grid" class="sudoku-grid"></div>
+                    </div>
+                    <div class="numpad" id="sudoku-numpad">
+                        <button class="num-btn" data-val="1">1</button>
+                        <button class="num-btn" data-val="2">2</button>
+                        <button class="num-btn" data-val="3">3</button>
+                        <button class="num-btn" data-val="4">4</button>
+                        <button class="num-btn" data-val="5">5</button>
+                        <button class="num-btn" data-val="6">6</button>
+                        <button class="num-btn" data-val="7">7</button>
+                        <button class="num-btn" data-val="8">8</button>
+                        <button class="num-btn" data-val="9">9</button>
+                        <button class="num-btn clear-btn" data-val="clear">⌫ Clear</button>
+                    </div>
+                </div>
+
+                <!-- KenKen View -->
+                <div id="kenken-view" class="game-view">
+                    <div class="kenken-board-container">
+                        <div id="kenken-grid" class="kenken-grid"></div>
+                    </div>
+                    <div class="numpad" id="kenken-numpad">
+                        <button class="num-btn-kk" data-val="1">1</button>
+                        <button class="num-btn-kk" data-val="2">2</button>
+                        <button class="num-btn-kk" data-val="3">3</button>
+                        <button class="num-btn-kk" data-val="4">4</button>
+                        <button class="num-btn-kk clear-btn" data-val="clear">⌫ Clear</button>
+                    </div>
+                </div>
+
+                <!-- Math Maze View -->
+                <div id="mathmaze-view" class="game-view">
+                    <div class="maze-header">
+                        <div class="maze-info">Target: <span id="maze-target" class="highlight">0</span></div>
+                        <div class="maze-info">Current Total: <span id="maze-current" class="highlight-current">0</span></div>
+                    </div>
+                    <div id="mathmaze-grid" class="maze-grid"></div>
+                    <p class="instruction-tip">Navigate from 🏁 START to 🎯 GOAL. Pick numbers and operations (+, -, ×) along the path to hit the target!</p>
+                </div>
+
+                <!-- Cross Math View -->
+                <div id="crossmath-view" class="game-view">
+                    <div class="crossmath-board-container">
+                        <div id="crossmath-grid" class="crossmath-grid"></div>
+                    </div>
+                    <p class="instruction-tip">Fill in the missing numbers to satisfy all horizontal and vertical equations simultaneously!</p>
+                </div>
+
+                <!-- Pinball Recall View -->
+                <div id="pinball-view" class="game-view">
+                    <div class="pinball-container">
+                        <div class="pinball-controls">
+                            <button id="pinball-start-btn" class="action-btn primary-btn">▶ Launch Ball</button>
+                            <span id="pinball-status" class="pinball-status-text">Click "Launch Ball" to watch the trail!</span>
+                        </div>
+                        <canvas id="pinball-canvas" width="500" height="500"></canvas>
+                    </div>
+                    <p class="instruction-tip">Watch the ball bounce off hidden bumpers! Place bumpers (↗ or ↘) on the grid to recreate the trajectory and hit the target exit.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification / Toast Container -->
+    <div id="toast" class="toast"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
